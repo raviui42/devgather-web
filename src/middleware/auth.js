@@ -5,7 +5,7 @@ const userAuth = async(req, res, next) => {
     try{
         const {token} = req.cookies;
         if(!token){
-            throw new Error('Invalid Token')
+            return res.status(401).send('Plase login again')
         }
 
         const verifyTokeen = await jwt.verify(token, 'Devgather@4444')

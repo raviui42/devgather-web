@@ -10,15 +10,17 @@ const User = require('../moduels/User');
 authRouts.post('/signup', async (req,res) => {
     try{
         validateSignupdata(req)
-        const {firstName, lastName, email, password} = req.body
+        const {firstName, lastName, email, password, Skills, age, gender, photoUrl,about} = req.body
         const passwordEncript = await bcrypt.hash(password, 10)
 
 
          const user = new User({
-            firstName, lastName, email, password: passwordEncript
+            firstName, lastName, email, password: passwordEncript, Skills, age, gender, photoUrl, about
          })
         await user.save();
-        res.send('user data succefully submit')
+        const token = user.getJwt()
+        res.cookie('token', token, {expires: new Date(Date.now() + 24 * 60 * 60 * 1000)})
+        res.json({message: 'user data succefully submit', data: user})
     }catch(err){
         res.status(400).send(err.message)
     }
@@ -37,7 +39,7 @@ authRouts.post('/login', async(req,res) => {
 
             const token = checkUser.getJwt()
             res.cookie('token', token, {expires: new Date(Date.now() + 24 * 60 * 60 * 1000)})
-            res.send('Login succeful')
+            res.send(checkUser)
         }else{
             throw new Error('Password not match')
         }

@@ -4,10 +4,15 @@ const cookieParser = require('cookie-parser');
 const authRouts = require('./routs/auth');
 const profileRouts = require('./routs/profile');
 const requestRouts = require('./routs/request');
-const userRouter = require('./routs/user')
+const userRouter = require('./routs/user');
+const cors = require('cors')
 
 const app = express();
 
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+}))
 app.use(express.json())
 app.use(cookieParser());
 

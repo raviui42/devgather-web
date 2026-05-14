@@ -20,7 +20,7 @@ userRouter.get('/user/request/recived', userAuth, async(req, res) => {
     }
 })
 
-userRouter.get('user/connections', userAuth, async(req, res) => {
+userRouter.get('/user/connections', userAuth, async(req, res) => {
     try{
         const loggedInUser = req.userDetails;
         const connectionsData = await ConnectionRequest.find({
@@ -30,14 +30,14 @@ userRouter.get('user/connections', userAuth, async(req, res) => {
             ]
         }).populate('fromUserId', 'firstName lastName age gender photoUrl Skills').populate('toUserId', 'firstName lastName age gender photoUrl Skills')
 
-        connectionsData.map((row) => {
-            if(row.fromUserId._id.toString() === loggedInUser.toString()){
+        const data = connectionsData.map((row) => {
+            if(row.fromUserId._id.toString() === loggedInUser._id.toString()){
                 return row.toUserId
             }
             return row.fromUserId
         })
 
-        return res.json({data: connectionsData})
+        return res.json({data})
     }catch(err){
         res.status(400).send(err.message)
     }
